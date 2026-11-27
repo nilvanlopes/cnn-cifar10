@@ -2,7 +2,7 @@
 
 ## Tempo de treino na CPU e na GPU
 
-Antes de comparar as taxas de aprendizado, medi três épocas com a mesma CNN, batch de 256, Adam e taxa de `1e-3`. Na CPU, usei quatro processos para preparar os lotes. Na GPU, mantive o CIFAR-10 em VRAM e fiz os recortes, as inversões e a normalização dos lotes na própria GPU.
+Para comparar o tempo de treino, medi três épocas com a mesma CNN, batch de 256, Adam e taxa de `1e-3`. Na CPU, usei quatro processos para preparar os lotes. Na GPU, mantive o CIFAR-10 em VRAM e fiz os recortes, as inversões e a normalização dos lotes na própria GPU.
 
 | Dispositivo | Primeira época | Média das épocas 2 e 3 |
 | --- | ---: | ---: |
