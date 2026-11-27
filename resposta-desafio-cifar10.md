@@ -16,10 +16,10 @@ Na mesma RTX 3080, eu tinha registrado **7,4 s por época** com batch de 128 e l
 
 ## 1. Hiperparâmetros utilizados
 
-Fiz três rodadas, cada uma com um modelo novo e a mesma semente (42). Primeiro comparei duas taxas de aprendizado em 10 épocas. Depois repeti o treino com a taxa menor por 20 épocas.
+Fiz quatro rodadas, cada uma com um modelo novo e a mesma semente (42). Comparei duas taxas de aprendizado em 10 e em 20 épocas.
 
-- **Taxa de aprendizado** de `1e-3` na referência e `5e-4` nas outras duas rodadas
-- **Épocas** 10, 10 e 20
+- **Taxas de aprendizado** de `1e-3` e `5e-4`
+- **Épocas** 10 e 20 para cada taxa
 - **Batch** de 256 imagens
 - **Otimizador** Adam
 - **Regularização** sem L1, L2 ou dropout
@@ -32,10 +32,13 @@ Fiz três rodadas, cada uma com um modelo novo e a mesma semente (42). Primeiro 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `1e-3` | 10 | 51,26% | 72,83% | 78,02% | **78,02%** | 0,6557 |
 | `5e-4` | 10 | 47,42% | 66,73% | 72,88% | **72,88%** | 0,8294 |
+| `1e-3` | 20 | 51,64% | 71,57% | 78,65% | **82,14%** | 0,4751 |
 | `5e-4` | 20 | 47,38% | 66,40% | 73,13% | **79,28%** | 0,6032 |
 
 ## 3. Observações
 
 Com o mesmo limite de 10 épocas, a taxa de `1e-3` funcionou melhor. Ela terminou **5,14 pontos percentuais** à frente e na quinta época já tinha praticamente alcançado a acurácia que a taxa de `5e-4` atingiu na décima.
 
-Na rodada de 20 épocas com `5e-4`, a acurácia subiu de **73,13% na décima época para 79,28% na vigésima**, um ganho de 6,15 pontos percentuais dentro do mesmo treino. Foi o melhor resultado que obtive, 1,26 ponto percentual acima de `1e-3` em 10 épocas. Como essa comparação usa números diferentes de épocas, ainda fica em aberto qual taxa sairia melhor se as duas treinassem por 20.
+Nas rodadas de 20 épocas, as duas taxas melhoraram entre a décima e a vigésima época. Com `5e-4`, a acurácia subiu de **73,13% para 79,28%**. Com `1e-3`, foi de **78,65% para 82,14%**.
+
+O melhor resultado foi **82,14% com `1e-3` em 20 épocas**, 2,86 pontos percentuais acima de `5e-4` com o mesmo número de épocas. A taxa de `1e-3` saiu na frente nos dois limites que testei. Fiz uma rodada por configuração, então os resultados descrevem essas execuções.
