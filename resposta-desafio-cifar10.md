@@ -16,10 +16,10 @@ Na mesma RTX 3080, eu tinha registrado **7,4 s por época** com batch de 128 e l
 
 ## 1. Hiperparâmetros utilizados
 
-Treinei a CNN do notebook duas vezes. Em cada rodada, comecei com um modelo novo e usei a mesma semente (42). A única mudança entre as duas rodadas foi a taxa de aprendizado.
+Fiz três rodadas, cada uma com um modelo novo e a mesma semente (42). Primeiro comparei duas taxas de aprendizado em 10 épocas. Depois repeti o treino com a taxa menor por 20 épocas.
 
-- **Taxa de aprendizado** de `1e-3` na referência e `5e-4` no segundo treino
-- **Épocas** 10 por rodada
+- **Taxa de aprendizado** de `1e-3` na referência e `5e-4` nas outras duas rodadas
+- **Épocas** 10, 10 e 20
 - **Batch** de 256 imagens
 - **Otimizador** Adam
 - **Regularização** sem L1, L2 ou dropout
@@ -28,13 +28,14 @@ Treinei a CNN do notebook duas vezes. Em cada rodada, comecei com um modelo novo
 
 ## 2. Resultados obtidos
 
-| Taxa de aprendizado | Acurácia no teste (época 1) | Acurácia no teste (época 5) | Acurácia no teste (época 10) | Loss final de treino |
-| --- | ---: | ---: | ---: | ---: |
-| `1e-3` | 51,26% | 72,83% | **78,02%** | 0,6557 |
-| `5e-4` | 47,42% | 66,73% | **72,88%** | 0,8294 |
+| Taxa de aprendizado | Épocas | Acurácia no teste (época 1) | Acurácia no teste (época 5) | Acurácia no teste (época 10) | Acurácia final no teste | Loss final de treino |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `1e-3` | 10 | 51,26% | 72,83% | 78,02% | **78,02%** | 0,6557 |
+| `5e-4` | 10 | 47,42% | 66,73% | 72,88% | **72,88%** | 0,8294 |
+| `5e-4` | 20 | 47,38% | 66,40% | 73,13% | **79,28%** | 0,6032 |
 
 ## 3. Observações
 
-A taxa de `1e-3` funcionou melhor com as 10 épocas que usei. Ela terminou com **5,14 pontos percentuais** a mais no teste e uma loss de treino menor. Na quinta época, já tinha chegado a praticamente a mesma acurácia que a taxa de `5e-4` atingiu na décima.
+Com o mesmo limite de 10 épocas, a taxa de `1e-3` funcionou melhor. Ela terminou **5,14 pontos percentuais** à frente e na quinta época já tinha praticamente alcançado a acurácia que a taxa de `5e-4` atingiu na décima.
 
-Com `5e-4`, a acurácia ainda estava subindo no fim, mas o modelo aprendeu mais devagar nessa comparação. Como rodei uma vez por configuração, esse resultado vale para a semente e o número de épocas que usei.
+Na rodada de 20 épocas com `5e-4`, a acurácia subiu de **73,13% na décima época para 79,28% na vigésima**, um ganho de 6,15 pontos percentuais dentro do mesmo treino. Foi o melhor resultado que obtive, 1,26 ponto percentual acima de `1e-3` em 10 épocas. Como essa comparação usa números diferentes de épocas, ainda fica em aberto qual taxa sairia melhor se as duas treinassem por 20.
