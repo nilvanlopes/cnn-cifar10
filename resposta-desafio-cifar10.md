@@ -1,5 +1,19 @@
 # Desafio prático – CNN com CIFAR-10
 
+## Tempo de treino na CPU e na GPU
+
+Antes de comparar as taxas de aprendizado, medi três épocas com a mesma CNN, batch de 256, Adam e taxa de `1e-3`. Na CPU, usei quatro processos para preparar os lotes. Na GPU, mantive o CIFAR-10 em VRAM e fiz os recortes, as inversões e a normalização dos lotes na própria GPU.
+
+| Dispositivo | Primeira época | Média das épocas 2 e 3 |
+| --- | ---: | ---: |
+| CPU AMD Ryzen 5 5600X | 126,7 s | 52,9 s |
+| GPU NVIDIA RTX 3080 | 2,2 s | 1,5 s |
+
+Depois da primeira época, o treino com avaliação levou cerca de **35 vezes menos tempo na GPU** do que na CPU. A medição começa com os dados já carregados e exclui o download e a transferência inicial do dataset para a VRAM.
+
+Na mesma RTX 3080, eu tinha registrado **7,4 s por época** com batch de 128 e lotes preparados na CPU. Com batch de 256 e preparação dos lotes na GPU, o tempo ficou em **cerca de 1,5 s por época** nesta medição. Esse ganho de aproximadamente **5 vezes** é da configuração como um todo, já que mudei o batch e o carregamento juntos.
+
+
 ## 1. Hiperparâmetros utilizados
 
 Treinei a CNN do notebook duas vezes. Em cada rodada, comecei com um modelo novo e usei a mesma semente (42). A única mudança entre as duas rodadas foi a taxa de aprendizado.
